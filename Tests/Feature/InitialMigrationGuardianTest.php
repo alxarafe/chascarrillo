@@ -308,12 +308,18 @@ namespace Alxarafe\Infrastructure\Tools {
 }
 
 namespace Alxarafe\Infrastructure\Tools\Dispatcher {
-    final class WebDispatcher
+    class WebDispatcher
     {
         public static function dispatch(string ...$arguments): void
         {
             \TestGuardian\record('dispatch');
         }
+    }
+}
+
+namespace Modules\Chascarrillo\Infrastructure\Http {
+    final class WebDispatcher extends \Alxarafe\Infrastructure\Tools\Dispatcher\WebDispatcher
+    {
     }
 }
 

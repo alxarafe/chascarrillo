@@ -9,7 +9,7 @@ if (file_exists(__DIR__ . '/../vendor/alxarafe/alxarafe/src/Infrastructure/Legac
     require_once __DIR__ . '/../vendor/alxarafe/alxarafe/src/Infrastructure/Legacy/aliases.php';
 }
 
-use Alxarafe\Infrastructure\Tools\Dispatcher\WebDispatcher;
+use Modules\Chascarrillo\Infrastructure\Http\WebDispatcher;
 use Alxarafe\Infrastructure\Persistence\Config;
 use Alxarafe\Infrastructure\Lib\Trans;
 use Alxarafe\Infrastructure\Tools\Debug;

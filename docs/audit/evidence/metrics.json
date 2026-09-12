@@ -1,0 +1,1207 @@
+[
+  {
+    "name": "home",
+    "w": 360,
+    "url": "http://127.0.0.1:8082/",
+    "title": "Alxarafe: Ingeniería, IA y... Cimientos!",
+    "innerWidth": 360,
+    "scrollWidth": 360,
+    "bodyScrollWidth": 360,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "home",
+    "w": 390,
+    "url": "http://127.0.0.1:8082/",
+    "title": "Alxarafe: Ingeniería, IA y... Cimientos!",
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "home",
+    "w": 768,
+    "url": "http://127.0.0.1:8082/",
+    "title": "Alxarafe: Ingeniería, IA y... Cimientos!",
+    "innerWidth": 768,
+    "scrollWidth": 753,
+    "bodyScrollWidth": 753,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "home",
+    "w": 1024,
+    "url": "http://127.0.0.1:8082/",
+    "title": "Alxarafe: Ingeniería, IA y... Cimientos!",
+    "innerWidth": 1024,
+    "scrollWidth": 1039,
+    "bodyScrollWidth": 1039,
+    "overflow": [
+      {
+        "tag": "LI",
+        "cls": "nav-item dropdown ms-2",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      },
+      {
+        "tag": "DIV",
+        "cls": "dropdown ",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "btn btn-sm btn-outline-secondary dropdown-toggle px-3 rounded-pill",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      }
+    ],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "home",
+    "w": 1440,
+    "url": "http://127.0.0.1:8082/",
+    "title": "Alxarafe: Ingeniería, IA y... Cimientos!",
+    "innerWidth": 1440,
+    "scrollWidth": 1425,
+    "bodyScrollWidth": 1425,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "blog",
+    "w": 360,
+    "url": "http://127.0.0.1:8082/blog",
+    "title": "Mi Blog de Prueba",
+    "innerWidth": 360,
+    "scrollWidth": 360,
+    "bodyScrollWidth": 360,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "blog",
+    "w": 390,
+    "url": "http://127.0.0.1:8082/blog",
+    "title": "Mi Blog de Prueba",
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "blog",
+    "w": 768,
+    "url": "http://127.0.0.1:8082/blog",
+    "title": "Mi Blog de Prueba",
+    "innerWidth": 768,
+    "scrollWidth": 753,
+    "bodyScrollWidth": 753,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "blog",
+    "w": 1024,
+    "url": "http://127.0.0.1:8082/blog",
+    "title": "Mi Blog de Prueba",
+    "innerWidth": 1024,
+    "scrollWidth": 1039,
+    "bodyScrollWidth": 1039,
+    "overflow": [
+      {
+        "tag": "LI",
+        "cls": "nav-item dropdown ms-2",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      },
+      {
+        "tag": "DIV",
+        "cls": "dropdown ",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "btn btn-sm btn-outline-secondary dropdown-toggle px-3 rounded-pill",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      }
+    ],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "blog",
+    "w": 1440,
+    "url": "http://127.0.0.1:8082/blog",
+    "title": "Mi Blog de Prueba",
+    "innerWidth": 1440,
+    "scrollWidth": 1425,
+    "bodyScrollWidth": 1425,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "article",
+    "w": 360,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Error",
+    "title": "Administración - Error",
+    "innerWidth": 360,
+    "scrollWidth": 360,
+    "bodyScrollWidth": 360,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "article",
+    "w": 390,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Error",
+    "title": "Administración - Error",
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "article",
+    "w": 768,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Error",
+    "title": "Administración - Error",
+    "innerWidth": 768,
+    "scrollWidth": 753,
+    "bodyScrollWidth": 753,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "article",
+    "w": 1024,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Error",
+    "title": "Administración - Error",
+    "innerWidth": 1024,
+    "scrollWidth": 1039,
+    "bodyScrollWidth": 1039,
+    "overflow": [
+      {
+        "tag": "LI",
+        "cls": "nav-item dropdown ms-2",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      },
+      {
+        "tag": "DIV",
+        "cls": "dropdown ",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "btn btn-sm btn-outline-secondary dropdown-toggle px-3 rounded-pill",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      }
+    ],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "article",
+    "w": 1440,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Error",
+    "title": "Administración - Error",
+    "innerWidth": 1440,
+    "scrollWidth": 1425,
+    "bodyScrollWidth": 1425,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "page",
+    "w": 360,
+    "url": "http://127.0.0.1:8082/el-framework-alxarafe",
+    "title": "El framework Alxarafe",
+    "innerWidth": 360,
+    "scrollWidth": 360,
+    "bodyScrollWidth": 360,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "page",
+    "w": 390,
+    "url": "http://127.0.0.1:8082/el-framework-alxarafe",
+    "title": "El framework Alxarafe",
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "page",
+    "w": 768,
+    "url": "http://127.0.0.1:8082/el-framework-alxarafe",
+    "title": "El framework Alxarafe",
+    "innerWidth": 768,
+    "scrollWidth": 753,
+    "bodyScrollWidth": 753,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "page",
+    "w": 1024,
+    "url": "http://127.0.0.1:8082/el-framework-alxarafe",
+    "title": "El framework Alxarafe",
+    "innerWidth": 1024,
+    "scrollWidth": 1039,
+    "bodyScrollWidth": 1039,
+    "overflow": [
+      {
+        "tag": "LI",
+        "cls": "nav-item dropdown ms-2",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      },
+      {
+        "tag": "DIV",
+        "cls": "dropdown ",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "btn btn-sm btn-outline-secondary dropdown-toggle px-3 rounded-pill",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      }
+    ],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "page",
+    "w": 1440,
+    "url": "http://127.0.0.1:8082/el-framework-alxarafe",
+    "title": "El framework Alxarafe",
+    "innerWidth": 1440,
+    "scrollWidth": 1425,
+    "bodyScrollWidth": 1425,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "login",
+    "w": 360,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth",
+    "title": "Administración - Autenticación",
+    "innerWidth": 389,
+    "scrollWidth": 389,
+    "bodyScrollWidth": 389,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "login",
+    "w": 390,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth",
+    "title": "Administración - Autenticación",
+    "innerWidth": 405,
+    "scrollWidth": 405,
+    "bodyScrollWidth": 404,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "login",
+    "w": 768,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth",
+    "title": "Administración - Autenticación",
+    "innerWidth": 768,
+    "scrollWidth": 753,
+    "bodyScrollWidth": 753,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "login",
+    "w": 1024,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth",
+    "title": "Administración - Autenticación",
+    "innerWidth": 1024,
+    "scrollWidth": 1009,
+    "bodyScrollWidth": 1009,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "login",
+    "w": 1440,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth",
+    "title": "Administración - Autenticación",
+    "innerWidth": 1440,
+    "scrollWidth": 1425,
+    "bodyScrollWidth": 1425,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "admin-home",
+    "w": 360,
+    "url": "http://127.0.0.1:8082/index.php",
+    "title": "Alxarafe: Ingeniería, IA y... Cimientos!",
+    "innerWidth": 360,
+    "scrollWidth": 360,
+    "bodyScrollWidth": 360,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "admin-home",
+    "w": 390,
+    "url": "http://127.0.0.1:8082/index.php",
+    "title": "Alxarafe: Ingeniería, IA y... Cimientos!",
+    "innerWidth": 390,
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "admin-home",
+    "w": 768,
+    "url": "http://127.0.0.1:8082/index.php",
+    "title": "Alxarafe: Ingeniería, IA y... Cimientos!",
+    "innerWidth": 768,
+    "scrollWidth": 753,
+    "bodyScrollWidth": 753,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "admin-home",
+    "w": 1024,
+    "url": "http://127.0.0.1:8082/index.php",
+    "title": "Alxarafe: Ingeniería, IA y... Cimientos!",
+    "innerWidth": 1024,
+    "scrollWidth": 1039,
+    "bodyScrollWidth": 1039,
+    "overflow": [
+      {
+        "tag": "LI",
+        "cls": "nav-item dropdown ms-2",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      },
+      {
+        "tag": "DIV",
+        "cls": "dropdown ",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "btn btn-sm btn-outline-secondary dropdown-toggle px-3 rounded-pill",
+        "id": "",
+        "r": 1039,
+        "l": 919,
+        "text": "themes"
+      }
+    ],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "admin-home",
+    "w": 1440,
+    "url": "http://127.0.0.1:8082/index.php",
+    "title": "Alxarafe: Ingeniería, IA y... Cimientos!",
+    "innerWidth": 1440,
+    "scrollWidth": 1425,
+    "bodyScrollWidth": 1425,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "posts",
+    "w": 360,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPost",
+    "title": "Administración - Autenticación",
+    "innerWidth": 389,
+    "scrollWidth": 389,
+    "bodyScrollWidth": 389,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "posts",
+    "w": 390,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPost",
+    "title": "Administración - Autenticación",
+    "innerWidth": 405,
+    "scrollWidth": 405,
+    "bodyScrollWidth": 404,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "posts",
+    "w": 768,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPost",
+    "title": "Administración - Autenticación",
+    "innerWidth": 768,
+    "scrollWidth": 753,
+    "bodyScrollWidth": 753,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "posts",
+    "w": 1024,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPost",
+    "title": "Administración - Autenticación",
+    "innerWidth": 1024,
+    "scrollWidth": 1009,
+    "bodyScrollWidth": 1009,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "posts",
+    "w": 1440,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPost",
+    "title": "Administración - Autenticación",
+    "innerWidth": 1440,
+    "scrollWidth": 1425,
+    "bodyScrollWidth": 1425,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "post-edit",
+    "w": 360,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPost%26action%3Dedit%26id%3D1",
+    "title": "Administración - Autenticación",
+    "innerWidth": 389,
+    "scrollWidth": 389,
+    "bodyScrollWidth": 389,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "post-edit",
+    "w": 390,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPost%26action%3Dedit%26id%3D1",
+    "title": "Administración - Autenticación",
+    "innerWidth": 405,
+    "scrollWidth": 405,
+    "bodyScrollWidth": 404,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "post-edit",
+    "w": 768,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPost%26action%3Dedit%26id%3D1",
+    "title": "Administración - Autenticación",
+    "innerWidth": 768,
+    "scrollWidth": 753,
+    "bodyScrollWidth": 753,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "post-edit",
+    "w": 1024,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPost%26action%3Dedit%26id%3D1",
+    "title": "Administración - Autenticación",
+    "innerWidth": 1024,
+    "scrollWidth": 1009,
+    "bodyScrollWidth": 1009,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "post-edit",
+    "w": 1440,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPost%26action%3Dedit%26id%3D1",
+    "title": "Administración - Autenticación",
+    "innerWidth": 1440,
+    "scrollWidth": 1425,
+    "bodyScrollWidth": 1425,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "pages",
+    "w": 360,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPageAdmin",
+    "title": "Administración - Autenticación",
+    "innerWidth": 389,
+    "scrollWidth": 389,
+    "bodyScrollWidth": 389,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "pages",
+    "w": 390,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPageAdmin",
+    "title": "Administración - Autenticación",
+    "innerWidth": 405,
+    "scrollWidth": 405,
+    "bodyScrollWidth": 404,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "pages",
+    "w": 768,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPageAdmin",
+    "title": "Administración - Autenticación",
+    "innerWidth": 768,
+    "scrollWidth": 753,
+    "bodyScrollWidth": 753,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "pages",
+    "w": 1024,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPageAdmin",
+    "title": "Administración - Autenticación",
+    "innerWidth": 1024,
+    "scrollWidth": 1009,
+    "bodyScrollWidth": 1009,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "pages",
+    "w": 1440,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DPageAdmin",
+    "title": "Administración - Autenticación",
+    "innerWidth": 1440,
+    "scrollWidth": 1425,
+    "bodyScrollWidth": 1425,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "menus",
+    "w": 360,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DMenu",
+    "title": "Administración - Autenticación",
+    "innerWidth": 389,
+    "scrollWidth": 389,
+    "bodyScrollWidth": 389,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "menus",
+    "w": 390,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DMenu",
+    "title": "Administración - Autenticación",
+    "innerWidth": 405,
+    "scrollWidth": 405,
+    "bodyScrollWidth": 404,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "menus",
+    "w": 768,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DMenu",
+    "title": "Administración - Autenticación",
+    "innerWidth": 768,
+    "scrollWidth": 753,
+    "bodyScrollWidth": 753,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "menus",
+    "w": 1024,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DMenu",
+    "title": "Administración - Autenticación",
+    "innerWidth": 1024,
+    "scrollWidth": 1009,
+    "bodyScrollWidth": 1009,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "menus",
+    "w": 1440,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DMenu",
+    "title": "Administración - Autenticación",
+    "innerWidth": 1440,
+    "scrollWidth": 1425,
+    "bodyScrollWidth": 1425,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "tags",
+    "w": 360,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DTag",
+    "title": "Administración - Autenticación",
+    "innerWidth": 389,
+    "scrollWidth": 389,
+    "bodyScrollWidth": 389,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "tags",
+    "w": 390,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DTag",
+    "title": "Administración - Autenticación",
+    "innerWidth": 405,
+    "scrollWidth": 405,
+    "bodyScrollWidth": 404,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "tags",
+    "w": 768,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DTag",
+    "title": "Administración - Autenticación",
+    "innerWidth": 768,
+    "scrollWidth": 753,
+    "bodyScrollWidth": 753,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "tags",
+    "w": 1024,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DTag",
+    "title": "Administración - Autenticación",
+    "innerWidth": 1024,
+    "scrollWidth": 1009,
+    "bodyScrollWidth": 1009,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "tags",
+    "w": 1440,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DChascarrillo%26controller%3DTag",
+    "title": "Administración - Autenticación",
+    "innerWidth": 1440,
+    "scrollWidth": 1425,
+    "bodyScrollWidth": 1425,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "config",
+    "w": 360,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DAdmin%26controller%3DConfig",
+    "title": "Administración - Autenticación",
+    "innerWidth": 389,
+    "scrollWidth": 389,
+    "bodyScrollWidth": 389,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "config",
+    "w": 390,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DAdmin%26controller%3DConfig",
+    "title": "Administración - Autenticación",
+    "innerWidth": 405,
+    "scrollWidth": 405,
+    "bodyScrollWidth": 404,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "config",
+    "w": 768,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DAdmin%26controller%3DConfig",
+    "title": "Administración - Autenticación",
+    "innerWidth": 768,
+    "scrollWidth": 753,
+    "bodyScrollWidth": 753,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "config",
+    "w": 1024,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DAdmin%26controller%3DConfig",
+    "title": "Administración - Autenticación",
+    "innerWidth": 1024,
+    "scrollWidth": 1009,
+    "bodyScrollWidth": 1009,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  },
+  {
+    "name": "config",
+    "w": 1440,
+    "url": "http://127.0.0.1:8082/index.php?module=Admin&controller=Auth&redirect=http%3A%2F%2F127.0.0.1%3A8082%2Findex.php%3Fmodule%3DAdmin%26controller%3DConfig",
+    "title": "Administración - Autenticación",
+    "innerWidth": 1440,
+    "scrollWidth": 1425,
+    "bodyScrollWidth": 1425,
+    "overflow": [],
+    "tables": [
+      {
+        "w": 0,
+        "parentW": 0
+      }
+    ],
+    "select2": 0,
+    "modals": 0
+  }
+]

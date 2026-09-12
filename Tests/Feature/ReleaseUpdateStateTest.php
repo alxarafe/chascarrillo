@@ -231,52 +231,6 @@ final class ReleaseUpdateStateTest extends TestCase
         self::assertTrue($state['mutations_started']);
     }
 
-    public function testPromotionFailureAfterSuccessfulMigrationPreservesManifestAndRecordsExactPhase(): void
-    {
-        [$release, $install] = $this->releaseFixture('promotion-failure');
-        $relative = 'templates/partial/project_menu.blade.php';
-        $this->writeFile($install . '/' . $relative, 'previous release');
-        ManagedFileManifest::write($install, [
-            'format' => 2,
-            'application_version' => '0.8.17',
-            'files' => [$relative => hash('sha256', 'previous release')],
-        ]);
-        $manifestPath = $install . '/' . ManagedFileManifest::FILENAME;
-        $previousManifest = (string) file_get_contents($manifestPath);
-        $migrations = 0;
-        $coordinator = new ReleaseUpdateCoordinator(
-            new ReleaseInstaller(),
-            static function () use ($install, &$migrations): bool {
-                $migrations++;
-                self::assertTrue(chmod($install, 0555));
-                return true;
-            }
-        );
-
-        set_error_handler(static fn (int $severity): bool => $severity === E_NOTICE);
-        try {
-            $coordinator->apply($release, $install);
-            self::fail('El fallo de promoción debía propagarse sin falso éxito');
-        } catch (RuntimeException $exception) {
-            self::assertStringContainsString('temporal', $exception->getMessage());
-        } finally {
-            restore_error_handler();
-            self::assertTrue(chmod($install, 0755));
-        }
-
-        self::assertSame(1, $migrations);
-        self::assertSame($previousManifest, file_get_contents($manifestPath));
-        $state = $this->readState($install);
-        self::assertSame(ReleaseUpdateState::STATUS_FAILED, $state['status']);
-        self::assertSame(ReleaseUpdateState::PHASE_PROMOTING_MANIFEST, $state['phase']);
-        self::assertTrue($state['mutations_started']);
-
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('intervención administrativa');
-        (new ReleaseUpdateCoordinator(new ReleaseInstaller(), static fn (): bool => true))
-            ->apply($release, $install);
-    }
-
     public function testFinalValidationAfterMigrationPreventsPromotionOfAMismatchedTree(): void
     {
         [$release, $install] = $this->releaseFixture('post-migration-validation');

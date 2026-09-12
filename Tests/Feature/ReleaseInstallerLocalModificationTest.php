@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use Modules\Chascarrillo\Service\ManagedFileConflict;
 use Modules\Chascarrillo\Service\ManagedFileManifest;
 use Modules\Chascarrillo\Service\HistoricalManagedFileBaseline;
 use Modules\Chascarrillo\Service\ReleaseInstallationConflictException;
@@ -170,6 +171,60 @@ final class ReleaseInstallerLocalModificationTest extends TestCase
 
         self::assertSame(1, $result['removed']);
         self::assertFileDoesNotExist($install . '/' . $relative);
+    }
+
+    public function testWebMigrationEndpointIsAbsentFromNewReleaseArtifact(): void
+    {
+        $relative = 'public_html/web_migrate.php';
+        $project = dirname(__DIR__, 2);
+        [$release] = $this->releaseFixture('web-migrate-artifact');
+        $manifest = ManagedFileManifest::load($release);
+
+        self::assertFileDoesNotExist($project . '/' . $relative);
+        self::assertFileDoesNotExist($release . '/' . $relative);
+        self::assertArrayNotHasKey($relative, $manifest['files']);
+    }
+
+    public function testOfficialWebMigrationEndpointIsRemovedAndRepeatIsIdempotent(): void
+    {
+        [$release, $install] = $this->releaseFixture('web-migrate-official');
+        $relative = 'public_html/web_migrate.php';
+        $official = $this->officialWebMigrationEndpoint();
+        $baseline = (new HistoricalManagedFileBaseline())->load();
+        self::assertSame($baseline[$relative], hash('sha256', $official));
+        $this->writeFile($install . '/' . $relative, $official);
+
+        $first = (new ReleaseInstaller())->install($release, $install);
+        self::assertSame(1, $first['removed']);
+        self::assertFileDoesNotExist($install . '/' . $relative);
+        self::assertArrayNotHasKey($relative, ManagedFileManifest::load($install)['files']);
+
+        $snapshot = $this->snapshot($install);
+        $second = (new ReleaseInstaller())->install($release, $install);
+        self::assertSame(0, $second['removed']);
+        self::assertSame($snapshot, $this->snapshot($install));
+    }
+
+    public function testModifiedWebMigrationEndpointIsRejectedWithoutDeletion(): void
+    {
+        [$release, $install] = $this->releaseFixture('web-migrate-modified');
+        $relative = 'public_html/web_migrate.php';
+        $modified = $this->officialWebMigrationEndpoint() . "\n<?php // local modification\n";
+        $this->writeFile($install . '/' . $relative, $modified);
+
+        try {
+            (new ReleaseInstaller())->install($release, $install);
+            self::fail('El endpoint modificado debía bloquear la actualización');
+        } catch (ReleaseInstallationConflictException $exception) {
+            self::assertCount(1, $exception->conflicts());
+            self::assertSame($relative, $exception->conflicts()[0]->path);
+            self::assertSame(ManagedFileConflict::MODIFIED_OBSOLETE, $exception->conflicts()[0]->classification);
+            self::assertStringContainsString($relative, $exception->getMessage());
+        }
+
+        self::assertSame($modified, file_get_contents($install . '/' . $relative));
+        self::assertFileDoesNotExist($install . '/composer.lock');
+        self::assertFileDoesNotExist($install . '/' . ManagedFileManifest::FILENAME);
     }
 
     public function testMissingManagedFileIsRestored(): void
@@ -526,6 +581,21 @@ final class ReleaseInstallerLocalModificationTest extends TestCase
     private function regenerateManifest(string $release): void
     {
         ManagedFileManifest::write($release, ManagedFileManifest::generate($release));
+    }
+
+    private function officialWebMigrationEndpoint(): string
+    {
+        $encoded = file_get_contents(
+            dirname(__DIR__) . '/Fixtures/releases/v0.8.17/public_html/web_migrate.php.b64'
+        );
+        self::assertIsString($encoded);
+        $contents = base64_decode($encoded, true);
+        self::assertIsString($contents);
+        self::assertSame(
+            'd0eb86888190fd216e86de1f40ad574561bca1974faa409953deaf584ddafcc8',
+            hash('sha256', $contents)
+        );
+        return $contents;
     }
 
     /** @return array<string,string> */

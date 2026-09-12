@@ -21,7 +21,7 @@ Formato mínimo del manifiesto de distribución 2:
 ```json
 {
   "format": 2,
-  "application_version": "0.8.17",
+  "application_version": "0.8.18",
   "files": []
 }
 ```

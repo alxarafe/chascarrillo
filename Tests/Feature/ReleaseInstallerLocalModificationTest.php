@@ -11,6 +11,7 @@ use Modules\Chascarrillo\Service\ReleaseInstallationConflictException;
 use Modules\Chascarrillo\Service\ReleaseInstallationPlanner;
 use Modules\Chascarrillo\Service\ReleaseInstaller;
 use Modules\Chascarrillo\Service\ReleaseUpdateCoordinator;
+use Modules\Chascarrillo\Service\UpdateService;
 use Modules\Chascarrillo\Service\SafePath;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -427,7 +428,10 @@ final class ReleaseInstallerLocalModificationTest extends TestCase
         (new ReleaseInstaller())->install($release, $install);
 
         self::assertSame('new release', file_get_contents($install . '/' . $relative));
-        self::assertSame('0.8.17', ManagedFileManifest::load($install)['application_version']);
+        self::assertSame(
+            UpdateService::VERSION,
+            ManagedFileManifest::load($install)['application_version']
+        );
     }
 
     /** @return iterable<string,array{array<string,mixed>}> */

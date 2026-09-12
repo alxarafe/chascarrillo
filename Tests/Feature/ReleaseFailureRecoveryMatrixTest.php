@@ -93,6 +93,7 @@ use Modules\Chascarrillo\Service\ReleaseInstaller;
 use Modules\Chascarrillo\Service\ReleaseUpdateCoordinator;
 use Modules\Chascarrillo\Service\ReleaseUpdateState;
 use Modules\Chascarrillo\Service\ReleaseUpdateStorage;
+use Modules\Chascarrillo\Service\UpdateService;
 use PDO;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -101,6 +102,8 @@ use ZipArchive;
 
 final class ReleaseFailureRecoveryMatrixTest extends TestCase
 {
+    private const RELEASE_TAG = 'v' . UpdateService::VERSION;
+
     private string $workspace;
 
     protected function setUp(): void
@@ -142,7 +145,7 @@ final class ReleaseFailureRecoveryMatrixTest extends TestCase
                 if ($scenario === 'download') {
                     $coordinator->prepareAndApply(
                         $install,
-                        'v0.8.17',
+                        self::RELEASE_TAG,
                         static function (): string {
                             throw new RuntimeException('download failed');
                         }
@@ -152,7 +155,7 @@ final class ReleaseFailureRecoveryMatrixTest extends TestCase
                     $this->writeFile($invalidZip, 'not a zip');
                     $coordinator->prepareAndApply(
                         $install,
-                        'v0.8.17',
+                        self::RELEASE_TAG,
                         static function () use ($invalidZip): string {
                             $zip = new ZipArchive();
                             if ($zip->open($invalidZip) !== true) {
@@ -162,7 +165,7 @@ final class ReleaseFailureRecoveryMatrixTest extends TestCase
                         }
                     );
                 } else {
-                    $coordinator->apply($release, $install, 'v0.8.17');
+                    $coordinator->apply($release, $install, self::RELEASE_TAG);
                 }
                 self::fail("{$scenario} debía fallar");
             } catch (Throwable $exception) {
@@ -190,7 +193,7 @@ final class ReleaseFailureRecoveryMatrixTest extends TestCase
             } elseif ($scenario === 'plan') {
                 $this->writeFile($install . '/a-first.txt', 'old a');
             }
-            $coordinator->apply($release, $install, 'v0.8.17');
+            $coordinator->apply($release, $install, self::RELEASE_TAG);
             self::assertSame(ReleaseUpdateState::STATUS_COMPLETED, $this->readState($install)['status']);
         }
     }
@@ -271,7 +274,7 @@ final class ReleaseFailureRecoveryMatrixTest extends TestCase
 
         try {
             (new ReleaseUpdateCoordinator(new ReleaseInstaller(), static fn (): bool => true))
-                ->apply($release, $install, 'v0.8.17');
+                ->apply($release, $install, self::RELEASE_TAG);
             self::fail('El fallo de permisos debía propagarse');
         } catch (RuntimeException $exception) {
             self::assertStringContainsString(
@@ -436,7 +439,7 @@ final class ReleaseFailureRecoveryMatrixTest extends TestCase
             );
 
             try {
-                $coordinator->apply($release, $install, 'v0.8.17');
+                $coordinator->apply($release, $install, self::RELEASE_TAG);
                 self::fail("migration {$scenario} debía fallar");
             } catch (RuntimeException $exception) {
                 self::assertStringContainsString('migration', $exception->getMessage());
@@ -468,7 +471,7 @@ final class ReleaseFailureRecoveryMatrixTest extends TestCase
         );
 
         try {
-            $coordinator->apply($release, $install, 'v0.8.17');
+            $coordinator->apply($release, $install, self::RELEASE_TAG);
             self::fail('La validación final debía fallar');
         } catch (RuntimeException $exception) {
             self::assertStringContainsString('verificación final', $exception->getMessage());
@@ -585,7 +588,7 @@ final class ReleaseFailureRecoveryMatrixTest extends TestCase
     {
         [$release, $install, $outside] = $this->releaseFixture('success-contract');
         $result = (new ReleaseUpdateCoordinator(new ReleaseInstaller(), static fn (): bool => true))
-            ->apply($release, $install, 'v0.8.17');
+            ->apply($release, $install, self::RELEASE_TAG);
 
         self::assertSame(ReleaseUpdateState::STATUS_COMPLETED, $this->readState($install)['status']);
         self::assertSame('new a', $this->contents($install . '/a-first.txt'));
@@ -638,7 +641,7 @@ namespace Alxarafe\Infrastructure\Persistence {
 namespace {
     require $argv[1];
     define('APP_PATH', $argv[2]);
-    $result = \Modules\Chascarrillo\Service\UpdateService::applyUpdate('file://' . $argv[3], 'v0.8.17');
+    $result = \Modules\Chascarrillo\Service\UpdateService::applyUpdate('file://' . $argv[3], $argv[4]);
     echo json_encode([
         'result' => $result,
         'messages' => \Alxarafe\Infrastructure\Lib\Messages::$messages,
@@ -647,7 +650,14 @@ namespace {
 PHP);
         $pipes = [];
         $process = proc_open(
-            [PHP_BINARY, $script, dirname(__DIR__, 2) . '/vendor/autoload.php', $install, $archive],
+            [
+                PHP_BINARY,
+                $script,
+                dirname(__DIR__, 2) . '/vendor/autoload.php',
+                $install,
+                $archive,
+                self::RELEASE_TAG,
+            ],
             [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
             $pipes
         );
@@ -1030,7 +1040,7 @@ PHP);
     {
         try {
             (new ReleaseUpdateCoordinator(new ReleaseInstaller(), static fn (): bool => true))
-                ->apply($release, $install, 'v0.8.17');
+                ->apply($release, $install, self::RELEASE_TAG);
             self::fail("{$message} debía propagarse");
         } catch (RuntimeException $exception) {
             self::assertStringContainsString($message, $exception->getMessage());
@@ -1056,13 +1066,13 @@ PHP);
     {
         if ($this->readState($install)['status'] === ReleaseUpdateState::STATUS_FILESYSTEM_ROLLED_BACK) {
             (new ReleaseUpdateCoordinator(new ReleaseInstaller(), static fn (): bool => true))
-                ->apply($release, $install, 'v0.8.17');
+                ->apply($release, $install, self::RELEASE_TAG);
             self::assertSame(ReleaseUpdateState::STATUS_COMPLETED, $this->readState($install)['status']);
             return;
         }
         try {
             (new ReleaseUpdateCoordinator(new ReleaseInstaller(), static fn (): bool => true))
-                ->apply($release, $install, 'v0.8.17');
+                ->apply($release, $install, self::RELEASE_TAG);
             self::fail('El siguiente intento debía quedar bloqueado');
         } catch (RuntimeException $exception) {
             self::assertStringContainsString('administrativa', $exception->getMessage());

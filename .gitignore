@@ -6,6 +6,7 @@
 .phpunit.cache
 .idea
 .vscode
+.agents-tmp/
 config.json
 /scripts/
 /public_html/uploads/

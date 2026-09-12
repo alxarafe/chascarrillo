@@ -42,64 +42,83 @@ if (!$config && (($_GET['controller'] ?? '') !== 'Config')) {
     exit;
 }
 
-// --- Initial Guardian: Auto-Migration & Health Check ---
+// --- Initial Guardian: Installation & Migration Health Check ---
 if ($config && isset($config->db)) {
+    $blockDatabaseAccess = static function (): never {
+        http_response_code(503);
+        echo 'La base de datos requiere una comprobación administrativa antes de continuar.';
+        exit;
+    };
+
     // 1. Ensure 'var' directory exists for flags
     $varDir = APP_PATH . '/var';
     if (!is_dir($varDir)) {
         @mkdir($varDir, 0755, true);
     }
 
-    $appVersion = \Modules\Chascarrillo\Service\UpdateService::VERSION ?? 'unknown';
+    $appVersion = \Modules\Chascarrillo\Service\UpdateService::VERSION;
     $flagFile = $varDir . '/.migrated_' . $appVersion;
 
     // 2. Fast Health Check: See if migrations table exists
+    $dbStateKnown = false;
     $dbIsInitialized = false;
     try {
         $capsule = \Alxarafe\Infrastructure\Persistence\Database::createConnection($config->db);
         $dbIsInitialized = $capsule->schema()->hasTable('migrations');
-    } catch (\Exception $e) {
-        // The server might be unreachable or database missing. Handled by UI below.
+        $dbStateKnown = true;
+    } catch (\Throwable) {
+        @error_log('Migration guardian could not verify the database state.');
     }
 
-    // 3. Handle Initialization Request (sent from the setup screen)
-    if (isset($_POST['alx_initialize_database'])) {
+    if (!$dbStateKnown) {
+        $blockDatabaseAccess();
+    }
+
+    $markerExists = file_exists($flagFile);
+    $firstInstallation = !$dbIsInitialized && !$markerExists;
+
+    // 3. Handle only a confirmed first-installation request from the setup screen.
+    if ($firstInstallation && isset($_POST['alx_initialize_database'])) {
         if (\Alxarafe\Infrastructure\Persistence\Database::createDatabaseIfNotExists($config->db)) {
             if (Config::doRunMigrations()) {
                 Config::runSeeders();
-                @touch($flagFile);
+                if (!touch($flagFile)) {
+                    $blockDatabaseAccess();
+                }
                 header('Location: ' . strtok($_SERVER['REQUEST_URI'], '?'));
                 exit;
             }
         }
     }
 
-    // 4. Evaluate First Run / Pending Migrations
-    if (!file_exists($flagFile) || !$dbIsInitialized) {
-        $silentSuccess = false;
-        // If the database core seems to exist but the flag is just missing (version update)
-        // Try to perform a silent migration to update schema
-        if ($dbIsInitialized && !file_exists($flagFile)) {
-            if (Config::doRunMigrations()) {
-                @touch($flagFile);
-                $silentSuccess = true;
-            }
+    // 4. Recognize an already migrated database without ever applying pending DDL here.
+    if ($dbIsInitialized && !$markerExists) {
+        try {
+            $pendingMigrations = (new \Modules\Chascarrillo\Service\AlxarafeReleaseMigrationExecutor())
+                ->pending(APP_PATH);
+        } catch (\Throwable) {
+            @error_log('Migration guardian could not inspect pending migrations.');
+            $blockDatabaseAccess();
         }
+        if ($pendingMigrations !== [] || !touch($flagFile)) {
+            $blockDatabaseAccess();
+        }
+        $markerExists = true;
+    }
 
-        // If STILL not initialized (missing 'migrations' table), we must stop and ask
-        if (!$dbIsInitialized && !$silentSuccess) {
-            $initScreen = __DIR__ . '/alxarafe/initialize_db.php';
-            if (file_exists($initScreen)) {
-                include $initScreen;
-                exit;
-            } else {
-                // Fallback: If no screen file, try auto-run as a last resort
-                if (Config::doRunMigrations()) {
-                    @touch($flagFile);
-                    Config::runSeeders();
-                }
-            }
+    // 5. A marker without the migrations table is inconsistent, never a fresh installation.
+    if (!$dbIsInitialized && $markerExists) {
+        $blockDatabaseAccess();
+    }
+
+    // 6. A fresh installation is initialized only through its explicit POST above.
+    if ($firstInstallation) {
+        $initScreen = __DIR__ . '/alxarafe/initialize_db.php';
+        if (!file_exists($initScreen)) {
+            $blockDatabaseAccess();
         }
+        include $initScreen;
+        exit;
     }
 
     // --- Safety Seeder: Ensure at least one admin exists if the table is empty ---

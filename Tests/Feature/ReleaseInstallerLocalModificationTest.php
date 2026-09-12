@@ -62,6 +62,43 @@ final class ReleaseInstallerLocalModificationTest extends TestCase
         self::assertSame('new release', file_get_contents($install . '/' . $relative));
     }
 
+    public function testManagedFilesAndDirectoriesUseExplicitReleasePermissions(): void
+    {
+        [$release, $install] = $this->releaseFixture('managed-permissions');
+        $replacedPhp = 'public_html/index.php';
+        $createdPhp = 'Modules/Chascarrillo/Service/UpdateService.php';
+        $asset = 'public_html/themes/default/css/default.css';
+        $protected = 'config.json';
+        $this->writeFile($install . '/' . $replacedPhp, '<?php // previous fixture');
+        $this->writeFile($install . '/' . $protected, 'protected');
+        self::assertTrue(chmod($install . '/' . $protected, 0600));
+        $this->writeInstalledManifest($install, [
+            $replacedPhp => hash('sha256', '<?php // previous fixture'),
+        ]);
+
+        $previousUmask = umask(0077);
+        try {
+            (new ReleaseInstaller())->install($release, $install);
+        } finally {
+            umask($previousUmask);
+        }
+
+        foreach ([$replacedPhp, $createdPhp, $asset] as $relative) {
+            $stat = stat($install . '/' . $relative);
+            self::assertIsArray($stat);
+            self::assertSame(0644, $stat['mode'] & 0777, $relative);
+        }
+        foreach (['Modules', 'public_html/themes/default/css'] as $relative) {
+            $stat = stat($install . '/' . $relative);
+            self::assertIsArray($stat);
+            self::assertSame(0755, $stat['mode'] & 0777, $relative);
+        }
+        $protectedStat = stat($install . '/' . $protected);
+        self::assertIsArray($protectedStat);
+        self::assertSame(0600, $protectedStat['mode'] & 0777);
+        self::assertSame('protected', file_get_contents($install . '/' . $protected));
+    }
+
     public function testManagedFileAlreadyEqualToNewReleaseIsIdempotent(): void
     {
         [$release, $install] = $this->releaseFixture('already-new');

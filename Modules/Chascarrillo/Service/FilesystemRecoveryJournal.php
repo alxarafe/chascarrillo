@@ -362,10 +362,7 @@ final class FilesystemRecoveryJournal
         if ($this->paths->hash($backup) !== $operation['original_hash']) {
             throw new RuntimeException("Snapshot corrupto para {$path}");
         }
-        $this->paths->atomicCopyFrom($this->paths, $backup, $path);
-        if (!chmod($this->paths->requireFile($path), $operation['mode'])) {
-            throw new RuntimeException("No se pudieron restaurar permisos de {$path}");
-        }
+        $this->paths->atomicCopyFrom($this->paths, $backup, $path, $operation['mode']);
     }
 
     private function verifyEveryBackup(): void

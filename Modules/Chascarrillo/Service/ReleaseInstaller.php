@@ -164,7 +164,13 @@ final class ReleaseInstaller
         foreach ($plan->copies() as $operation) {
             $operation->assertPrecondition($installPaths);
             $apply([], static function () use ($installPaths, $releasePaths, $operation): void {
-                $installPaths->atomicCopyFrom($releasePaths, $operation->path, $operation->path);
+                $installPaths->atomicCopyFrom(
+                    $releasePaths,
+                    $operation->path,
+                    $operation->path,
+                    SafePath::RELEASE_FILE_MODE,
+                    SafePath::RELEASE_DIRECTORY_MODE
+                );
                 $destination = $installPaths->requireFile($operation->path);
                 if (function_exists('opcache_invalidate')) {
                     @opcache_invalidate($destination, true);
@@ -230,7 +236,12 @@ final class ReleaseInstaller
         if ($phaseObserver !== null) {
             $phaseObserver(ReleaseUpdateState::PHASE_PROMOTING_MANIFEST, true);
         }
-        $installPaths->atomicWrite(ManagedFileManifest::FILENAME, $manifest);
+        $installPaths->atomicWrite(
+            ManagedFileManifest::FILENAME,
+            $manifest,
+            SafePath::RELEASE_FILE_MODE,
+            SafePath::RELEASE_DIRECTORY_MODE
+        );
     }
 
     public function markRecoveryCompleted(): void

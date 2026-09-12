@@ -15,6 +15,9 @@ final class SafePath
     public const NODE_SYMLINK = 'symbolic_link';
     public const NODE_OTHER = 'other';
 
+    public const RELEASE_FILE_MODE = 0644;
+    public const RELEASE_DIRECTORY_MODE = 0755;
+
     private const TYPE_MASK = 0170000;
     private const TYPE_DIRECTORY = 0040000;
     private const TYPE_REGULAR = 0100000;
@@ -131,16 +134,19 @@ final class SafePath
         return $path;
     }
 
-    public function ensureDirectory(string $relative): string
+    public function ensureDirectory(string $relative, ?int $mode = null): string
     {
+        $this->assertPermissionMode($mode);
         $current = $this->root;
         foreach ($this->segments($relative) as $segment) {
             $current .= '/' . $segment;
             $stat = @lstat($current);
+            $created = false;
             if ($stat === false) {
-                if (!mkdir($current, 0755)) {
+                if (!mkdir($current, $mode ?? self::RELEASE_DIRECTORY_MODE)) {
                     throw new RuntimeException("No se pudo crear el directorio seguro {$current}");
                 }
+                $created = true;
                 $stat = $this->safeLstat($current);
             }
             $this->rejectSymlink($current, $stat);
@@ -148,6 +154,9 @@ final class SafePath
                 throw new RuntimeException("Un componente de la ruta no es un directorio: {$current}");
             }
             $this->assertPhysicalContainment($current);
+            if ($created && $mode !== null) {
+                $this->applyMode($current, $mode, $relative);
+            }
         }
         return $current;
     }
@@ -171,13 +180,20 @@ final class SafePath
         return $contents;
     }
 
-    public function atomicCopyFrom(self $source, string $sourceRelative, string $destinationRelative): void
-    {
+    public function atomicCopyFrom(
+        self $source,
+        string $sourceRelative,
+        string $destinationRelative,
+        ?int $fileMode = null,
+        ?int $directoryMode = null
+    ): void {
+        $this->assertPermissionMode($fileMode);
+        $this->assertPermissionMode($directoryMode);
         $sourceRelative = RelativePath::canonical($sourceRelative);
         $destinationRelative = RelativePath::canonical($destinationRelative);
         $sourcePath = $source->requireFile($sourceRelative);
         $directoryRelative = $this->parent($destinationRelative);
-        $directory = $this->ensureDirectory($directoryRelative);
+        $directory = $this->ensureDirectory($directoryRelative, $directoryMode);
         $destination = $this->pathForWrite($destinationRelative);
         $temporary = tempnam($directory, '.safe-copy-');
         if ($temporary === false) {
@@ -187,6 +203,11 @@ final class SafePath
             $this->assertTemporary($temporary, $directory);
             if (!copy($sourcePath, $temporary)) {
                 throw new RuntimeException("No se pudo copiar {$destinationRelative}");
+            }
+            $this->assertTemporary($temporary, $directory);
+            if ($fileMode !== null) {
+                $this->applyMode($temporary, $fileMode, $destinationRelative);
+                $this->assertTemporary($temporary, $directory);
             }
             $this->pathForWrite($destinationRelative);
             if (!rename($temporary, $destination)) {
@@ -200,10 +221,16 @@ final class SafePath
         }
     }
 
-    public function atomicWrite(string $relative, string $contents): void
-    {
+    public function atomicWrite(
+        string $relative,
+        string $contents,
+        ?int $fileMode = null,
+        ?int $directoryMode = null
+    ): void {
+        $this->assertPermissionMode($fileMode);
+        $this->assertPermissionMode($directoryMode);
         $relative = RelativePath::canonical($relative);
-        $directory = $this->ensureDirectory($this->parent($relative));
+        $directory = $this->ensureDirectory($this->parent($relative), $directoryMode);
         $destination = $this->pathForWrite($relative);
         $temporary = tempnam($directory, '.safe-write-');
         if ($temporary === false) {
@@ -213,6 +240,11 @@ final class SafePath
             $this->assertTemporary($temporary, $directory);
             if (file_put_contents($temporary, $contents) === false) {
                 throw new RuntimeException("No se pudo escribir el temporal para {$relative}");
+            }
+            $this->assertTemporary($temporary, $directory);
+            if ($fileMode !== null) {
+                $this->applyMode($temporary, $fileMode, $relative);
+                $this->assertTemporary($temporary, $directory);
             }
             $this->pathForWrite($relative);
             if (!rename($temporary, $destination)) {
@@ -358,6 +390,25 @@ final class SafePath
         $directory = $this->requireDirectory($relative);
         if (!rmdir($directory)) {
             throw new RuntimeException("No se pudo retirar el directorio {$relative}");
+        }
+    }
+
+    private function assertPermissionMode(?int $mode): void
+    {
+        if ($mode !== null && ($mode < 0 || ($mode & ~0777) !== 0)) {
+            throw new RuntimeException('Modo de permisos no válido');
+        }
+    }
+
+    private function applyMode(string $path, int $mode, string $relative): void
+    {
+        if (!chmod($path, $mode)) {
+            throw new RuntimeException("No se pudieron establecer permisos de {$relative}");
+        }
+        clearstatcache(true, $path);
+        $stat = $this->safeLstat($path);
+        if (($stat['mode'] & 0777) !== $mode) {
+            throw new RuntimeException("No se pudieron verificar permisos de {$relative}");
         }
     }
 

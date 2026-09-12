@@ -59,6 +59,15 @@ function unlink(string $filename): bool
     return ReleaseFailureProbe::invoke('unlink', [$filename], static fn (): bool => \unlink($filename));
 }
 
+function chmod(string $filename, int $permissions): bool
+{
+    return ReleaseFailureProbe::invoke(
+        'chmod',
+        [$filename, $permissions],
+        static fn (): bool => \chmod($filename, $permissions)
+    );
+}
+
 function opcache_invalidate(string $filename, bool $force = false): bool
 {
     return ReleaseFailureProbe::invoke(
@@ -228,6 +237,67 @@ final class ReleaseFailureRecoveryMatrixTest extends TestCase
         $this->assertSafetyWitnesses($install, $outside);
         $this->assertLockReleased($install);
         $this->assertRetryBlocked($release, $install);
+    }
+
+    public function testPermissionFailureDoesNotPromoteManagedTemporary(): void
+    {
+        [$release, $install, $outside] = $this->releaseFixture('managed-permission-failure');
+        $failedTemporary = null;
+        self::assertTrue(chmod($install . '/a-first.txt', 0640));
+        $fired = false;
+        ReleaseFailureProbe::arm(
+            static function (
+                string $operation,
+                array $arguments,
+                \Closure $native
+            ) use (
+                $install,
+                &$failedTemporary,
+                &$fired
+            ): mixed {
+                if (
+                    !$fired
+                    && $operation === 'chmod'
+                    && dirname((string) $arguments[0]) === $install
+                    && $arguments[1] === SafePath::RELEASE_FILE_MODE
+                ) {
+                    $fired = true;
+                    $failedTemporary = $arguments[0];
+                    return false;
+                }
+                return $native();
+            }
+        );
+
+        try {
+            (new ReleaseUpdateCoordinator(new ReleaseInstaller(), static fn (): bool => true))
+                ->apply($release, $install, 'v0.8.17');
+            self::fail('El fallo de permisos debía propagarse');
+        } catch (RuntimeException $exception) {
+            self::assertStringContainsString(
+                'No se pudieron establecer permisos de a-first.txt',
+                $exception->getMessage()
+            );
+        } finally {
+            ReleaseFailureProbe::arm(null);
+        }
+
+        $failedPath = (string) $failedTemporary;
+        self::assertNotSame('', $failedPath, 'No se interceptó el temporal administrado');
+        self::assertFileDoesNotExist($failedPath);
+        foreach (ReleaseFailureProbe::events() as $event) {
+            self::assertFalse(
+                $event['operation'] === 'rename'
+                && $event['arguments'][0] === $failedPath
+                && $event['arguments'][1] === $install . '/a-first.txt',
+                'El temporal sin permisos válidos no debe promoverse'
+            );
+        }
+        self::assertSame('old a', $this->contents($install . '/a-first.txt'));
+        $restored = stat($install . '/a-first.txt');
+        self::assertIsArray($restored);
+        self::assertSame(0640, $restored['mode'] & 0777);
+        $this->assertSafetyWitnesses($install, $outside);
     }
 
     public function testFailureDuringLaterCopyRestoresThePreviousTreeAndAllowsRetry(): void

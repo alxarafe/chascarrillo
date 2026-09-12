@@ -147,7 +147,13 @@ final class ThemeAssetPublisher
             $apply(
                 $operation,
                 static function () use ($paths, $sourcePaths, $operation): void {
-                    $paths->atomicCopyFrom($sourcePaths, $operation['source'], $operation['path']);
+                    $paths->atomicCopyFrom(
+                        $sourcePaths,
+                        $operation['source'],
+                        $operation['path'],
+                        SafePath::RELEASE_FILE_MODE,
+                        SafePath::RELEASE_DIRECTORY_MODE
+                    );
                 }
             );
         }
@@ -159,7 +165,12 @@ final class ThemeAssetPublisher
         if ($plan['manifest'] !== null) {
             $operation = $plan['manifest'];
             $apply($operation, static function () use ($paths, $operation): void {
-                $paths->atomicWrite($operation['path'], $operation['contents']);
+                $paths->atomicWrite(
+                    $operation['path'],
+                    $operation['contents'],
+                    SafePath::RELEASE_FILE_MODE,
+                    SafePath::RELEASE_DIRECTORY_MODE
+                );
             });
         }
         return [

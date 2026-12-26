@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "alxarafe/alxarafe",
-            "version": "v0.6.11",
+            "version": "v0.6.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/alxarafe/alxarafe.git",
-                "reference": "4b5a6252750537280c04aa4378b3fcf2570f8efb"
+                "reference": "bb55071eac5088887ba116309cce6f58255e6716"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/alxarafe/alxarafe/zipball/4b5a6252750537280c04aa4378b3fcf2570f8efb",
-                "reference": "4b5a6252750537280c04aa4378b3fcf2570f8efb",
+                "url": "https://api.github.com/repos/alxarafe/alxarafe/zipball/bb55071eac5088887ba116309cce6f58255e6716",
+                "reference": "bb55071eac5088887ba116309cce6f58255e6716",
                 "shasum": ""
             },
             "require": {
@@ -82,7 +82,8 @@
                 "issues": "https://github.com/alxarafe/alxarafe/issues",
                 "source": "https://github.com/alxarafe/alxarafe"
             },
-            "time": "2026-09-03T16:59:11+00:00"
+            "time": "2026-12-26T08:47:57+00:00",
+            "published-time": "2026-12-26T08:54:06+00:00"
         },
         {
             "name": "alxarafe/resource-controller",
@@ -8755,5 +8756,5 @@
     "platform-overrides": {
         "php": "8.2.27"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

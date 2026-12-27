@@ -190,8 +190,6 @@ final class UpdateReconciliationInspector
         if (
             ($manifest['kind'] === 'previous' && ($filesystemNew || $databaseFlags['target']))
             || ($manifest['kind'] === 'target' && ($filesystemOld || $databaseFlags['previous']))
-            || ($manifestOld && $databaseFlags['target'])
-            || ($manifestNew && $databaseFlags['previous'])
             || ($filesystemOld && ($manifestNew || $databaseFlags['target']))
             || ($filesystemNew && ($manifestOld || $databaseFlags['previous']))
         ) {

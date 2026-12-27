@@ -277,7 +277,7 @@ final class ReleaseArtifactSecurityTest extends TestCase
         $root = $this->validReleaseFixture('valid-artifact');
         $result = (new ReleaseValidator())->validate($root, true, true);
 
-        self::assertSame('v0.6.11', $result['version']);
+        self::assertSame('v0.7.0', $result['version']);
         self::assertFileExists($root . '/' . ManagedFileManifest::FILENAME);
     }
 
@@ -375,8 +375,8 @@ final class ReleaseArtifactSecurityTest extends TestCase
         $files['vendor/composer/installed.json'] = json_encode([
             'packages' => [[
                 'name' => 'alxarafe/alxarafe',
-                'version' => 'v0.6.11',
-                'source' => ['reference' => '4b5a6252750537280c04aa4378b3fcf2570f8efb'],
+                'version' => 'v0.7.0',
+                'source' => ['reference' => '5971635d4a370ade58369b26277e341bd9a0092f'],
             ]],
         ], JSON_PRETTY_PRINT) ?: '{}';
         foreach (ReleaseValidator::ESSENTIAL_TEMPLATES as $relative) {

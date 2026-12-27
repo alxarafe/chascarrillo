@@ -49,18 +49,16 @@ class DefaultDataSeeder
         // Main Menu
         $mainMenu = Menu::updateOrCreate(['slug' => 'header-menu'], ['name' => 'Menú Cabecera']);
 
-        if ($mainMenu instanceof Menu) {
-            MenuItem::updateOrCreate(['menu_id' => $mainMenu->id, 'label' => 'Inicio'], [
-                'url' => 'index.php',
-                'order' => 1,
-            ]);
+        MenuItem::updateOrCreate(['menu_id' => $mainMenu->id, 'label' => 'Inicio'], [
+            'url' => 'index.php',
+            'order' => 1,
+        ]);
 
-            if ($blogEnabled) {
-                MenuItem::updateOrCreate(['menu_id' => $mainMenu->id, 'label' => 'Blog'], [
-                    'url' => 'index.php?module=Chascarrillo&controller=Blog',
-                    'order' => 2,
-                ]);
-            }
+        if ($blogEnabled) {
+            MenuItem::updateOrCreate(['menu_id' => $mainMenu->id, 'label' => 'Blog'], [
+                'url' => 'index.php?module=Chascarrillo&controller=Blog',
+                'order' => 2,
+            ]);
         }
     }
 }

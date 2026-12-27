@@ -375,7 +375,7 @@ final class ReleaseUpdateState
             throw new RuntimeException('La fase completed requiere estado completed');
         }
         if ($status === self::STATUS_FILESYSTEM_ROLLED_BACK) {
-            if (!in_array($phase, [self::PHASE_INSTALLING_FILES, self::PHASE_PUBLISHING_CLEANUP], true) || !$mutations) {
+            if (!in_array($phase, [self::PHASE_INSTALLING_FILES, self::PHASE_PUBLISHING_CLEANUP], true)) {
                 throw new RuntimeException('Estado filesystem_rolled_back incoherente');
             }
             if ($error !== null) {
@@ -387,7 +387,7 @@ final class ReleaseUpdateState
             return;
         }
         if ($status === self::STATUS_ROLLBACK_FAILED) {
-            if (!in_array($phase, [self::PHASE_INSTALLING_FILES, self::PHASE_PUBLISHING_CLEANUP], true) || !$mutations || !is_array($error)) {
+            if (!in_array($phase, [self::PHASE_INSTALLING_FILES, self::PHASE_PUBLISHING_CLEANUP], true) || !is_array($error)) {
                 throw new RuntimeException('Estado rollback_failed incoherente');
             }
             self::validatedError($error['class'] ?? null, $error['message'] ?? null);

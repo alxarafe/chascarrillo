@@ -9,6 +9,7 @@
     <file>Modules</file>
     <file>Tests</file>
     <exclude-pattern>vendor/*</exclude-pattern>
+    <exclude-pattern>*.blade.php</exclude-pattern>
 
     <!-- Include the whole PSR-1 standard -->
     <rule ref="PSR1"/>

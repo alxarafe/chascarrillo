@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Chascarrillo\Service;
 
-use Alxarafe\Service\MarkdownSyncService;
 use Alxarafe\Infrastructure\Persistence\Config;
 use Modules\Chascarrillo\Model\Post;
 use Modules\Chascarrillo\Model\Media;

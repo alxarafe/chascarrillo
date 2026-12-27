@@ -96,9 +96,21 @@ class MenuController extends ResourceController
     protected function saveRecord(): void
     {
         $id = $_POST['id'] ?? null;
-        $data = $_POST['data'] ?? [];
-        $items = $data['items'] ?? [];
-        unset($data['items']);
+        $rawData = $_POST['data'] ?? [];
+        $data = [];
+        $items = [];
+        if (is_array($rawData)) {
+            $rawItems = $rawData['items'] ?? [];
+            if (is_array($rawItems)) {
+                $items = $rawItems;
+            }
+            unset($rawData['items']);
+            foreach ($rawData as $key => $value) {
+                if (is_string($key)) {
+                    $data[$key] = $value;
+                }
+            }
+        }
 
         if ($id === 'new') {
             $menu = new Menu();
@@ -112,8 +124,11 @@ class MenuController extends ResourceController
         }
 
         // Hierarchical editorial menus are managed by navigation.md, not the flat editor.
-        if (($menu->exists && $menu->allItems()->whereNotNull('parent_id')->exists()) ||
-            (($menu->slug === 'header-menu' || ($data['slug'] ?? null) === 'header-menu') && is_file(constant('APP_PATH') . '/Content/import/navigation.md'))) {
+        if (
+            ($menu->exists && $menu->allItems()->whereNotNull('parent_id')->exists())
+            || (($menu->slug === 'header-menu' || ($data['slug'] ?? null) === 'header-menu')
+                && is_file(constant('APP_PATH') . '/Content/import/navigation.md'))
+        ) {
             $this->jsonResponse(['status' => 'error', 'message' => 'Este menú se gestiona mediante Content/import/navigation.md.']);
             return;
         }

@@ -133,6 +133,11 @@ class BackupService
         @mkdir($contentPath . '/pages', 0755, true);
         @mkdir($contentPath . '/files', 0755, true);
 
+        $navigationFile = constant('APP_PATH') . '/Content/import/navigation.md';
+        if (is_file($navigationFile) && !copy($navigationFile, $contentPath . '/navigation.md')) {
+            throw new \RuntimeException('Could not export navigation.md');
+        }
+
         // Export Posts and Pages
         $posts = Post::with('tags')->get();
         $referencedFiles = [];

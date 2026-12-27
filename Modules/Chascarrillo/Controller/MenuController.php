@@ -83,7 +83,7 @@ class MenuController extends ResourceController
             $menu = Menu::find($this->recordId);
             if ($menu instanceof Menu) {
                 $data = $menu->toArray();
-                $data['items'] = $menu->items()->get()->toArray();
+                $data['items'] = $menu->allItems()->get()->toArray();
                 $this->addVariable('data', $data);
             }
         }
@@ -111,6 +111,13 @@ class MenuController extends ResourceController
             return;
         }
 
+        // Hierarchical editorial menus are managed by navigation.md, not the flat editor.
+        if (($menu->exists && $menu->allItems()->whereNotNull('parent_id')->exists()) ||
+            (($menu->slug === 'header-menu' || ($data['slug'] ?? null) === 'header-menu') && is_file(constant('APP_PATH') . '/Content/import/navigation.md'))) {
+            $this->jsonResponse(['status' => 'error', 'message' => 'Este menú se gestiona mediante Content/import/navigation.md.']);
+            return;
+        }
+
         $menu->fill($data);
         if ($menu instanceof Menu && $menu->save()) {
             // Sync items
@@ -118,7 +125,7 @@ class MenuController extends ResourceController
             foreach ($items as $itemData) {
                 $itemId = $itemData['id'] ?? null;
                 if ($itemId) {
-                    $item = \Modules\Chascarrillo\Model\MenuItem::find($itemId);
+                    $item = $menu->allItems()->whereKey($itemId)->first();
                 } else {
                     $item = new \Modules\Chascarrillo\Model\MenuItem();
                     $item->menu_id = (int)$menu->id;

@@ -9,7 +9,7 @@ use ZipArchive;
 
 class UpdateService
 {
-    public const VERSION = '0.8.18';
+    public const VERSION = '0.9.0';
     public const UPDATE_URL = 'https://api.github.com/repos/alxarafe/chascarrillo/releases/latest';
 
     /**

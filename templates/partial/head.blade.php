@@ -1,9 +1,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="title" content="{!! $me->title ?? 'Alxarafe' !!}">
+@php
+    $documentTitle = trim((string) ($me->title ?? ''));
+    $documentTitle = ($documentTitlePrefix ?? '') . ($documentTitle !== '' ? $documentTitle : 'Alxarafe');
+    $documentDescription = trim((string) ($meta_description ?? ''));
+    $documentDescription = $documentDescription !== '' ? $documentDescription : 'Microframework for development of PHP database applications';
+@endphp
+<meta name="title" content="{{ $documentTitle }}">
 <meta name="author" content="Rafael San José">
-<meta name="description" content="Microframework for development of PHP database applications">
-<title>{!! $me->title ?? 'Alxarafe' !!}</title>
+<meta name="description" content="{{ $documentDescription }}">
+<title>{{ $documentTitle }}</title>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
       integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
@@ -14,11 +20,9 @@
 
 <!-- Dynamic Theme CSS -->
 @php
-    $activeTheme = $activeTheme ?? (defined('THEME_SKIN') ? constant('THEME_SKIN') : null)
-        ?? $_SESSION['alx_theme_test'] 
-        ?? $_COOKIE['alx_theme_test']
-        ?? \Alxarafe\Infrastructure\Persistence\Config::getConfig()->main->theme
-        ?? 'chascarrillo';
+    $activeTheme = \Alxarafe\Infrastructure\Auth\PreferenceResolver::theme(
+        \Alxarafe\Infrastructure\Auth\Auth::$user
+    );
 @endphp
 
 @if(file_exists(constant('BASE_PATH') . "/themes/{$activeTheme}/css/default.css"))

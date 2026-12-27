@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Modules\Chascarrillo\Service;
 
-use Alxarafe\Service\MarkdownSyncService;
 use Alxarafe\Infrastructure\Persistence\Config;
 use Modules\Chascarrillo\Model\Post;
 use Modules\Chascarrillo\Model\Media;
@@ -25,6 +24,10 @@ class SyncService
         ];
 
         try {
+            $navigationFile = $contentBase . '/navigation.md';
+            $navigation = is_file($navigationFile)
+                ? self::validateNavigation(\Alxarafe\Infrastructure\Service\MarkdownService::parse($navigationFile)['meta']['main'] ?? null)
+                : null;
             if ($clean) {
                 // Clear existing content tables
                 $connection = \Illuminate\Database\Capsule\Manager::connection();
@@ -51,7 +54,7 @@ class SyncService
             $results['assets'] = self::syncImportFiles();
 
             // Sync Menus
-            self::syncMenus();
+            self::syncMenus($navigation);
         } catch (\Throwable $t) {
             $results['success'] = false;
             $results['error'] = $t->getMessage();
@@ -212,13 +215,29 @@ class SyncService
         return $count;
     }
 
-    private static function syncMenus(): void
+    private static function syncMenus(?array $navigation): void
     {
         /** @var \Modules\Chascarrillo\Model\Menu $menu */
         $menu = \Modules\Chascarrillo\Model\Menu::firstOrCreate(
             ['slug' => 'header-menu'],
             ['name' => 'Menú Principal']
         );
+
+        if ($navigation !== null) {
+            $items = $navigation;
+            $menu->getConnection()->transaction(function () use ($menu, $items): void {
+                $menu->allItems()->delete();
+                foreach ($items as $order => $entry) {
+                    $children = $entry['children'];
+                    unset($entry['children']);
+                    $parent = $menu->allItems()->create($entry + ['order' => $order]);
+                    foreach ($children as $childOrder => $child) {
+                        $menu->allItems()->create($child + ['parent_id' => $parent->id, 'order' => $childOrder]);
+                    }
+                }
+            });
+            return;
+        }
 
         // Clear existing items for a fresh sync
         \Modules\Chascarrillo\Model\MenuItem::where('menu_id', $menu->id)->delete();
@@ -274,6 +293,34 @@ class SyncService
             'target' => '_blank',
             'order' => $order
         ]);
+    }
+
+    /** Validate the optional two-level editorial navigation before replacing the menu. */
+    public static function validateNavigation(mixed $entries, bool $allowChildren = true): array
+    {
+        if (!is_array($entries) || !array_is_list($entries) || ($allowChildren && !$entries)) {
+            throw new \InvalidArgumentException('Invalid navigation list');
+        }
+        $result = [];
+        foreach ($entries as $entry) {
+            if (!is_array($entry) || !is_string($entry['label'] ?? null) || trim($entry['label']) === '' || !is_string($entry['url'] ?? null)) {
+                throw new \InvalidArgumentException('Invalid navigation item');
+            }
+            $url = $entry['url'];
+            if (preg_match('/[\x00-\x20\\\\]/', $url) || !(str_starts_with($url, '/') && !str_starts_with($url, '//')) && !(filter_var($url, FILTER_VALIDATE_URL) && in_array(strtolower((string) parse_url($url, PHP_URL_SCHEME)), ['http', 'https'], true))) {
+                throw new \InvalidArgumentException('Invalid navigation URL');
+            }
+            $target = $entry['target'] ?? '_self';
+            if (!in_array($target, ['_self', '_blank'], true) || (!$allowChildren && array_key_exists('children', $entry))) {
+                throw new \InvalidArgumentException('Invalid navigation target or depth');
+            }
+            $item = ['label' => $entry['label'], 'url' => $url, 'target' => $target];
+            if ($allowChildren) {
+                $item['children'] = self::validateNavigation($entry['children'] ?? [], false);
+            }
+            $result[] = $item;
+        }
+        return $result;
     }
 
     private static function syncTags(Post $record, mixed $tags, string $type): void

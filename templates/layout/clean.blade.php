@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="{!! $me->config->main->language ?? 'en' !!}">
 <head>
-    <title>{!! $me->title !!}</title>
     @include('partial.head')
     <style>
         body {

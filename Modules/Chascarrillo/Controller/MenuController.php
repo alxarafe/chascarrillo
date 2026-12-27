@@ -83,7 +83,7 @@ class MenuController extends ResourceController
             $menu = Menu::find($this->recordId);
             if ($menu instanceof Menu) {
                 $data = $menu->toArray();
-                $data['items'] = $menu->items()->get()->toArray();
+                $data['items'] = $menu->allItems()->get()->toArray();
                 $this->addVariable('data', $data);
             }
         }
@@ -96,9 +96,21 @@ class MenuController extends ResourceController
     protected function saveRecord(): void
     {
         $id = $_POST['id'] ?? null;
-        $data = $_POST['data'] ?? [];
-        $items = $data['items'] ?? [];
-        unset($data['items']);
+        $rawData = $_POST['data'] ?? [];
+        $data = [];
+        $items = [];
+        if (is_array($rawData)) {
+            $rawItems = $rawData['items'] ?? [];
+            if (is_array($rawItems)) {
+                $items = $rawItems;
+            }
+            unset($rawData['items']);
+            foreach ($rawData as $key => $value) {
+                if (is_string($key)) {
+                    $data[$key] = $value;
+                }
+            }
+        }
 
         if ($id === 'new') {
             $menu = new Menu();
@@ -111,6 +123,16 @@ class MenuController extends ResourceController
             return;
         }
 
+        // Hierarchical editorial menus are managed by navigation.md, not the flat editor.
+        if (
+            ($menu->exists && $menu->allItems()->whereNotNull('parent_id')->exists())
+            || (($menu->slug === 'header-menu' || ($data['slug'] ?? null) === 'header-menu')
+                && is_file(constant('APP_PATH') . '/Content/import/navigation.md'))
+        ) {
+            $this->jsonResponse(['status' => 'error', 'message' => 'Este menú se gestiona mediante Content/import/navigation.md.']);
+            return;
+        }
+
         $menu->fill($data);
         if ($menu instanceof Menu && $menu->save()) {
             // Sync items
@@ -118,7 +140,7 @@ class MenuController extends ResourceController
             foreach ($items as $itemData) {
                 $itemId = $itemData['id'] ?? null;
                 if ($itemId) {
-                    $item = \Modules\Chascarrillo\Model\MenuItem::find($itemId);
+                    $item = $menu->allItems()->whereKey($itemId)->first();
                 } else {
                     $item = new \Modules\Chascarrillo\Model\MenuItem();
                     $item->menu_id = (int)$menu->id;

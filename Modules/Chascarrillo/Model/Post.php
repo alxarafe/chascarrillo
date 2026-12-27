@@ -156,9 +156,11 @@ class Post extends Model
 
     /**
      * Relación con los tags.
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<Tag, $this, \Illuminate\Database\Eloquent\Relations\Pivot, 'pivot'>
      */
     public function tags(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
     {
+        /** @psalm-suppress MissingTemplateParam */
         return $this->belongsToMany(Tag::class, 'post_tag');
     }
 }

@@ -53,10 +53,18 @@ class Menu extends Model
         return $query->whereNull('parent_id')->orderBy('order');
     }
 
+    /** @return HasMany<MenuItem, $this> */
+    public function allItems(): HasMany
+    {
+        $relation = $this->hasMany(MenuItem::class);
+        $relation->getQuery()->orderBy('order');
+        return $relation;
+    }
+
     public static function getBySlug(string $slug): ?self
     {
-        /** @var \Illuminate\Database\Eloquent\Builder $query */
-        $query = self::where('slug', $slug);
-        return $query->first();
+        /** @var self|null $menu */
+        $menu = self::query()->where('slug', $slug)->first();
+        return $menu;
     }
 }

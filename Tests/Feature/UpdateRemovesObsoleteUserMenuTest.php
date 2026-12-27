@@ -247,8 +247,8 @@ class UpdateRemovesObsoleteUserMenuTest extends TestCase
         $installed = [
             'packages' => [[
                 'name' => 'alxarafe/alxarafe',
-                'version' => 'v0.6.11',
-                'source' => ['reference' => '4b5a6252750537280c04aa4378b3fcf2570f8efb'],
+                'version' => 'v0.7.0',
+                'source' => ['reference' => '5971635d4a370ade58369b26277e341bd9a0092f'],
             ]],
         ];
         $this->writeFile(

@@ -44,9 +44,11 @@ class Tag extends Model
 
     /**
      * Relación con los posts.
+     * @return BelongsToMany<Post, $this, \Illuminate\Database\Eloquent\Relations\Pivot, 'pivot'>
      */
     public function posts(): BelongsToMany
     {
+        /** @psalm-suppress MissingTemplateParam */
         return $this->belongsToMany(Post::class, 'post_tag');
     }
 }
